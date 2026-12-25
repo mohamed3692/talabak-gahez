@@ -68,10 +68,11 @@ html[data-theme="dark"] .sec-head .tag{color:var(--green)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
 .scrim.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;inset-inline-start:0;height:100dvh;width:min(320px,86vw);background:var(--bg);z-index:71;
-  transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;border-inline-end:1px solid var(--line);
-  padding:18px;display:flex;flex-direction:column;gap:4px;overflow:auto}
-html[dir="rtl"] .drawer{transform:translateX(105%)}
-.drawer.open{transform:translateX(0)!important;visibility:visible;transition:transform .25s ease}
+  border-inline-end:1px solid var(--line);
+  padding:18px;display:none;flex-direction:column;gap:4px;overflow:auto}
+.drawer.open{display:flex;animation:drawerIn .25s ease}
+@keyframes drawerIn{from{transform:translateX(105%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.drawer.open{animation:none}}
 .drawer h3{font-size:1.15rem;margin-bottom:4px}
 .drawer .sub{color:var(--muted);font-size:.86rem;margin-bottom:14px}
 .drawer a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:12px;text-decoration:none;font-weight:600}
@@ -176,6 +177,58 @@ html[data-theme="dark"] .product .cat{color:var(--green)}
 .product .btn{width:100%}
 .ex-tag{font-size:.7rem;background:var(--amber-soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-weight:700;align-self:flex-start}
 
+
+/* menu in a minute */
+.menu-sec{background:linear-gradient(180deg,var(--soft),var(--bg) 340px);border-block:1px solid var(--line)}
+.menu-quote{background:var(--green2);color:#eafff2;border-radius:20px;padding:20px 22px;display:flex;flex-wrap:wrap;
+  gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:26px}
+html[data-theme="dark"] .menu-quote{background:#0a3d27}
+.menu-quote blockquote{margin:0;font-family:"Cairo";font-weight:800;font-size:clamp(1.08rem,2.8vw,1.42rem);line-height:1.65;max-width:46ch}
+.menu-quote p{opacity:.9;font-size:.92rem;max-width:52ch}
+.offer-banner{background:var(--amber-soft);border:1.5px dashed var(--amber);border-radius:14px;padding:13px 15px;margin-top:16px}
+.offer-banner .ob-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.offer-banner b{font-family:"Cairo"}
+.countdown{font-family:"Cairo";font-weight:900;font-size:1.28rem;color:var(--green2);direction:ltr;unicode-bidi:embed}
+html[data-theme="dark"] .countdown{color:var(--green)}
+.offer-banner p{color:var(--muted);font-size:.9rem}
+.code-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.code-chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-weight:800}
+.code-chip b{color:var(--green2)} html[data-theme="dark"] .code-chip b{color:var(--green)}
+.share-box{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.share-box h4{margin:0 0 6px;font-family:"Cairo";font-size:1rem}
+.share-text{background:var(--soft);border-radius:12px;padding:10px 13px;font-size:.9rem;color:var(--muted)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.meals{display:grid;gap:10px;padding:14px 16px 18px}
+.meal{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:11px;background:var(--card)}
+.meal .tile{width:56px;height:56px;flex:0 0 auto;border-radius:14px;display:grid;place-content:center;color:#fff}
+.meal .tile svg{width:29px;height:29px}
+.meal .info{flex:1;min-width:0}
+.meal h4{margin:0;font-family:"Cairo";font-size:.99rem;line-height:1.45}
+.meal .desc{font-size:.83rem;color:var(--muted)}
+.meal .price{font-weight:800;margin-top:2px}
+.meal .price small{color:var(--muted);font-weight:600}
+.meal .best{font-size:.7rem;background:var(--amber-soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-weight:700}
+@media(max-width:420px){.meal{flex-wrap:wrap}.meal .btn{width:100%}}
+.weekly{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.weekly{grid-template-columns:1fr}}
+.weekly article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px}
+.weekly .day{display:inline-block;background:var(--soft);color:var(--green2);border:1px solid var(--line);
+  padding:1px 12px;border-radius:999px;font-size:.8rem;font-weight:800;margin-bottom:8px}
+html[data-theme="dark"] .weekly .day{color:var(--green)}
+.weekly h4{margin:0 0 4px;font-family:"Cairo";font-size:1.02rem}
+.weekly p{color:var(--muted);font-size:.91rem}
+.sub-head{font-family:"Cairo";font-size:1.28rem;font-weight:800;margin:34px 0 4px}
+.sub-note{color:var(--muted);font-size:.93rem}
+.packs.three{grid-template-columns:repeat(3,1fr);margin-top:16px}
+@media(max-width:980px){.packs.three{grid-template-columns:1fr}}
+.measure{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.measure{grid-template-columns:1fr}}
+.measure article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.measure .ic{width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--green2);display:grid;place-content:center;margin-bottom:10px}
+html[data-theme="dark"] .measure .ic{color:var(--green)}
+.measure h4{margin:0 0 4px;font-family:"Cairo";font-size:1.03rem}
+.measure p{color:var(--muted);font-size:.92rem}
+
 /* packages */
 .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
 @media(max-width:980px){.packs{grid-template-columns:repeat(2,1fr)}}
@@ -269,6 +322,7 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
     </a>
     <div class="top-actions">
       <a class="btn small hide-s" href="#demo">شوف النموذج</a>
+      <a class="btn small hide-s" href="#menu">منيو في دقيقة</a>
       <a class="btn small hide-s" href="#packs">الباقات</a>
       <button class="btn small" id="themeBtn" type="button" aria-label="بدّل بين الليلي والنهاري">ليلي</button>
       <a class="btn small primary" href="#order">اطلب الخدمة</a>
@@ -277,18 +331,19 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
 </header>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="قائمة أقسام الصفحة">
+<aside class="drawer" id="drawer" aria-label="قائمة أقسام الصفحة" inert>
   <h3>طلبك جاهز</h3>
   <p class="sub">خلي زبونك يشوف منتجاتك ويطلب منك في أقل من دقيقة.</p>
   <a href="#problem"><span class="num">1</span> المشكلة</a>
   <a href="#setup"><span class="num">2</span> بنجهز إيه في ساعتين؟</a>
   <a href="#demo"><span class="num">3</span> نموذج كتالوج حي</a>
-  <a href="#packs"><span class="num">4</span> الباقات والأسعار</a>
-  <a href="#who"><span class="num">5</span> مناسب لمين؟</a>
-  <a href="#script"><span class="num">6</span> رسالة بيع جاهزة</a>
-  <a href="#follow"><span class="num">7</span> متابعة الزبائن «مايتفوتش»</a>
-  <a href="#rules"><span class="num">8</span> ضوابط واضحة</a>
-  <a href="#order"><span class="num">9</span> اطلب الخدمة</a>
+  <a href="#menu"><span class="num">4</span> منيو في دقيقة للمطاعم</a>
+  <a href="#packs"><span class="num">5</span> الباقات والأسعار</a>
+  <a href="#who"><span class="num">6</span> مناسب لمين؟</a>
+  <a href="#script"><span class="num">7</span> رسالة بيع جاهزة</a>
+  <a href="#follow"><span class="num">8</span> متابعة الزبائن «مايتفوتش»</a>
+  <a href="#rules"><span class="num">9</span> ضوابط واضحة</a>
+  <a href="#order"><span class="num">10</span> اطلب الخدمة</a>
   <div class="foot">
     <a class="btn primary" href="https://wa.me/201284868100?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AE%D8%AF%D9%85%D8%A9%20%C2%AB%D8%B7%D9%84%D8%A8%D9%83%20%D8%AC%D8%A7%D9%87%D8%B2%C2%BB" target="_blank" rel="noopener">كلمنا واتساب <span class="ltr">01284868100</span></a>
     <button class="btn" id="drawerClose" type="button">اقفل القائمة</button>
@@ -316,6 +371,7 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
           <span>الباقة الكاملة <b>750 جنيه</b></span>
           <span>من غير ما تشتري <b>بضاعة جديدة</b></span>
           <span>حسابك يفضل <b>ملكك</b></span>
+          <span>جديد للمطاعم: <a href="#menu"><b>منيو في دقيقة</b></a></span>
         </div>
       </div>
       <figure class="hero-img" style="margin:0">
@@ -415,6 +471,150 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
           <p class="welcome" id="welcomeMsg">أهلًا بيك في «محلك هنا» 👋 شوف منتجاتنا تحت، واضغط «اطلب» على اللي يعجبك وهيوصلنا طلبك جاهز.</p>
           <div class="products" id="products"></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MENU IN A MINUTE -->
+  <section id="menu" class="menu-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">جديد — للمطاعم والكافيهات</span>
+        <h2>منيو في دقيقة — منيو بيبيع بدل ما يعرض بس</h2>
+        <p>مش بنبيع QR Code وخلاص. بنحوّل المنيو الورقي إلى منيو إلكتروني أنيق يفتح بمسح الكود على الترابيزة: أفضل وجباتك بصور جذابة وأسعار واضحة، عروض يومية محدودة، وزر طلب واتساب — والزبون يطلب في أقل من دقيقة.</p>
+      </div>
+
+      <div class="menu-quote">
+        <div>
+          <blockquote>«أنا مش جاي أعمل لحضرتك QR جديد؛ أنا جاي أخلي المنيو اللي عندك يجيب طلبات أكتر»</blockquote>
+          <p>الـQR مجرد باب. اللي بيتباع فعلًا: عرض يشهّي، عرض يومي يحرّك الزبون، وطلب يوصل جاهز على واتساب.</p>
+        </div>
+        <button class="btn amber small" id="copyMenuScriptBtn" type="button">انسخ جملة البيع</button>
+      </div>
+
+      <div class="demo-grid">
+        <div class="panel">
+          <h3>جرّب منيو مطعمك بنفسك</h3>
+          <p class="hint">اكتب اسم المطعم هيظهر على المنيو فورًا. الوجبات والأسعار والعروض اللي تحت <b>توضيحية للعرض فقط</b> — في الشغل الحقيقي الصور والأسعار من مطعمك وباعتمادك.</p>
+          <label for="restName">اسم المطعم أو الكافيه</label>
+          <input id="restName" type="text" placeholder="مثال: مطعم البيت الكبير" maxlength="40" autocomplete="off">
+          <label for="restPhone">رقم واتساب المطعم (اختياري — عشان زر «اطلب» يبعت عليه)</label>
+          <input id="restPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" maxlength="15" autocomplete="off">
+
+          <div class="offer-banner">
+            <div class="ob-head">
+              <b>عرض اليوم — محدود بوقت</b>
+              <span class="countdown" id="offerCountdown" aria-label="الوقت المتبقي لعرض اليوم">--:--:--</span>
+            </div>
+            <p>مثال توضيحي يحدده المطعم: مشروب مجاني مع أي وجبة رئيسية، لحد آخر اليوم. العدّاد شغال لحد نص الليل.</p>
+            <div class="code-row">
+              <span class="code-chip">كود العرض للقياس: <b id="offerCode">منيو-اليوم</b></span>
+              <button class="btn small" id="copyCodeBtn" type="button">انسخ الكود</button>
+            </div>
+            <p style="margin-top:8px">الكود بيتحط تلقائيًا في رسالة الطلب، فتعرف كل طلب جه من أي عرض بالضبط.</p>
+          </div>
+
+          <div class="msg-preview" id="menuMsgPreview" aria-live="polite">
+            <span class="lbl">رسالة طلب الوجبة هتظهر هنا</span>
+            اضغط «اطلب» على أي وجبة في المنيو…
+          </div>
+          <div class="row-btns">
+            <a class="btn primary small" id="menuWaBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">افتح الطلب في واتساب</a>
+            <button class="btn small" id="reorderBtn" type="button" disabled>اطلب نفس الوجبة مرة تانية</button>
+            <button class="btn small" id="copyMenuMsgBtn" type="button">انسخ الرسالة</button>
+          </div>
+          <p class="hint" style="margin:12px 0 0">زر «نفس الوجبة مرة تانية» بيشتغل بعد أول طلب، وبيجهز نفس الرسالة بضغطة واحدة للزبون اللي بيكرر طلبه. ولو ما كتبتش رقم المطعم، الرسالة التجريبية هتتجهز على رقم الخدمة <span class="ltr">01284868100</span> ومكتوب عليها «نموذج تجريبي».</p>
+
+          <div class="share-box">
+            <h4>رابط ونص مشاركة جاهز لواتساب وفيسبوك</h4>
+            <p class="share-text" id="shareText"></p>
+            <div class="row-btns">
+              <a class="btn small" id="shareWaBtn" href="#" target="_blank" rel="noopener">شارك النص على واتساب</a>
+              <button class="btn small" id="copyShareBtn" type="button">انسخ النص لفيسبوك وواتساب</button>
+            </div>
+            <p class="hint" style="margin:10px 0 0">في التنفيذ الحقيقي بنحط رابط منيو مطعمك نفسه مكان النص ده، فالزبون يفتح المنيو ويطلب من نفس الرسالة.</p>
+          </div>
+        </div>
+
+        <div class="phone" aria-label="نموذج منيو مطعم إلكتروني توضيحي">
+          <div class="phone-head">
+            <div class="shop">
+              <span class="avatar" id="restAvatar" aria-hidden="true">م</span>
+              <div>
+                <h3 id="restTitle">مطعمك هنا</h3>
+                <div class="meta">منيو إلكتروني • امسح الـQR على الترابيزة واطلب واتساب</div>
+              </div>
+            </div>
+            <span class="demo-flag">نموذج توضيحي — الوجبات والأسعار للعرض فقط</span>
+          </div>
+          <p class="welcome" id="restWelcome">أهلًا بيك في «مطعمك هنا» — دي أفضل 5 وجبات عندنا، اختار واضغط «اطلب» وهيوصلنا طلبك جاهز بكود عرض اليوم.</p>
+          <div class="meals" id="meals"></div>
+        </div>
+      </div>
+
+      <h3 class="sub-head">صفحة عروض تتحدث أسبوعيًا</h3>
+      <p class="sub-note">مش منيو ثابت بيتنسي. صفحة عروض حية تتجدد كل أسبوع باتفاق واضح، وكل عرض له كود خاص عشان نعرف جاب كام طلب فعلًا. الأمثلة دي توضيحية ويحددها المطعم:</p>
+      <div class="weekly">
+        <article><span class="day">عرض الأحد — مثال توضيحي</span><h4>عرض العيلة</h4><p>وجبة عائلية بسعر خاص في يوم هادي، عشان نحرّك الطلب بدل ما نستنى الزحمة.</p></article>
+        <article><span class="day">عرض الأربعاء — مثال توضيحي</span><h4>وجبة اليوم</h4><p>طبق واحد يتصدر المنيو بصورة كبيرة وسعر واضح، وينتهي بانتهاء اليوم.</p></article>
+        <article><span class="day">عرض الجمعة — مثال توضيحي</span><h4>فطار الجمعة</h4><p>فطار شرقي لشخصين يتشاف ويتشارك على واتساب وفيسبوك قبل الزحمة.</p></article>
+      </div>
+
+      <h3 class="sub-head">ابدأ صغير، واثبت النتيجة قبل ما تكبر</h3>
+      <p class="sub-note">من غير مخزون ولا شحن ولا شراء بضاعة — التنفيذ في نفس اليوم غالبًا، ونتفق على النطاق والمقدم قبل ما نبدأ.</p>
+      <div class="packs three">
+        <article class="pack">
+          <h3>نموذج مجاني لوجبة واحدة</h3>
+          <div class="amount">0 <small>جنيه</small></div>
+          <ul>
+            <li>نصمم نموذجًا لوجبة واحدة بصور مطعمك وبإذنك</li>
+            <li>نوريك الفرق بين عرضك الحالي والنموذج الجديد</li>
+            <li>من غير أي التزام — لو ما عجبكش، وقفنا هنا</li>
+          </ul>
+          <button class="btn pack-btn" type="button" data-pack="نموذج مجاني لوجبة واحدة — منيو في دقيقة">اطلب النموذج المجاني</button>
+        </article>
+        <article class="pack hot">
+          <span class="flag">أول خطوة مدفوعة</span>
+          <h3>أول حملة عروض تجريبية</h3>
+          <div class="amount">250 <small>جنيه</small></div>
+          <ul>
+            <li>أفضل 5 وجبات بصور جذابة وأسعار واضحة</li>
+            <li>عرض يومي محدود وكود خاص لقياس الطلبات</li>
+            <li>نص مشاركة جاهز لواتساب وفيسبوك</li>
+            <li>قياس قبل وبعد — من غير وعد بمبيعات مضمونة</li>
+          </ul>
+          <button class="btn primary pack-btn" type="button" data-pack="أول حملة عروض تجريبية — 250 جنيه">ابدأ الحملة التجريبية</button>
+        </article>
+        <article class="pack">
+          <h3>باقة «منيو في دقيقة» الكاملة</h3>
+          <div class="amount">300–500 <small>جنيه</small></div>
+          <ul>
+            <li>منيو إلكتروني كامل يفتح بمسح QR على الترابيزة</li>
+            <li>زر طلب واتساب وزر «نفس الوجبة مرة تانية»</li>
+            <li>صفحة عروض تتحدث أسبوعيًا باتفاق واضح</li>
+            <li>السعر النهائي حسب عدد الأصناف، ويتحدد قبل التنفيذ</li>
+          </ul>
+          <button class="btn pack-btn" type="button" data-pack="باقة منيو في دقيقة — 300 إلى 500 جنيه">اختر باقة المنيو</button>
+        </article>
+      </div>
+
+      <div class="measure">
+        <article>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h4>بنستهدف مين؟</h4>
+          <p>المطعم اللي أكله ممتاز وتسويقه ضعيف: منيو ورقي باهت، صور مش واضحة، أو عروض بتنزل بعشوائية. هنا بنحل مشكلة حقيقية، مش بنبيع حاجة موجودة أصلًا.</p>
+        </article>
+        <article>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h4>بنقيس قبل وبعد</h4>
+          <p>كل حملة لها كود عرض خاص، بنعدّ الطلبات اللي جت بالكود ونقارن قبل التنفيذ وبعده. النتيجة تتقاس بالأرقام — <b>من غير وعد بزيادة مبيعات مضمونة</b>.</p>
+        </article>
+        <article>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h4>مسؤوليات واضحة</h4>
+          <p>الأسعار والصور مسؤولية المطعم وبيعتمدها قبل النشر، وما بنستخدمش صورة ولا سعر من غير إذنه. تحديث الأسعار والعروض الأسبوعي باتفاق، والدفع والتوصيل بين المطعم وزبونه مباشرة.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -598,6 +798,7 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
                 <option value="عطور">عطور</option>
                 <option value="أكل بيتي">أكل بيتي</option>
                 <option value="أدوات منزلية">أدوات منزلية</option>
+                <option value="مطعم / كافيه">مطعم / كافيه</option>
                 <option value="نشاط آخر">نشاط آخر</option>
               </select>
             </div>
@@ -608,6 +809,9 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
                 <option value="كتالوج حتى 20 منتجًا — 350 جنيه">كتالوج حتى 20 منتجًا — 350 جنيه</option>
                 <option value="صفحة منتجات + QR — 500 جنيه">صفحة منتجات + QR — 500 جنيه</option>
                 <option value="الباقة الكاملة — 750 جنيه" selected>الباقة الكاملة — 750 جنيه</option>
+                <option value="نموذج مجاني لوجبة واحدة — منيو في دقيقة">نموذج مجاني لوجبة واحدة — منيو في دقيقة</option>
+                <option value="أول حملة عروض تجريبية — 250 جنيه">أول حملة عروض تجريبية — 250 جنيه</option>
+                <option value="باقة منيو في دقيقة — 300 إلى 500 جنيه">باقة منيو في دقيقة — 300 إلى 500 جنيه</option>
                 <option value="لسه بفكر — عايز استشارة">لسه بفكر — عايز استشارة</option>
               </select>
             </div>
@@ -678,7 +882,7 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
   });
 
   /* ticker */
-  var items = ["كتالوج مرتب بالصور والأسعار","طلب يوصل <b>جاهز وكامل</b>","QR على باب المحل","ردود سريعة بضغطة واحدة","التجهيز في <b>ساعتين</b>","باقة كاملة بـ<b>750 جنيه</b>","حسابك يفضل ملكك","من غير سبام"];
+  var items = ["كتالوج مرتب بالصور والأسعار","طلب يوصل <b>جاهز وكامل</b>","QR على باب المحل","ردود سريعة بضغطة واحدة","التجهيز في <b>ساعتين</b>","باقة كاملة بـ<b>750 جنيه</b>","حسابك يفضل ملكك","من غير سبام","منيو بيبيع بدل ما يعرض بس"];
   var half = items.map(function(s){ return "<span>" + s + " ✦</span>"; }).join("");
   document.getElementById("tickerTrack").innerHTML = half + half;
 
@@ -686,6 +890,7 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
   var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim"), burger = document.getElementById("burger");
   function openDrawer(o){
     drawer.classList.toggle("open", o);
+    drawer.inert = !o;
     scrim.classList.toggle("open", o);
     burger.setAttribute("aria-expanded", o ? "true" : "false");
   }
@@ -803,6 +1008,120 @@ html[data-theme="dark"] .bottomnav a.active,html[data-theme="dark"] .bottomnav a
     copyText(lastOrderMsg, "رسالة الطلب اتنسخت ✓");
   });
   refreshShop();
+
+
+  /* menu in a minute: interactive restaurant menu demo */
+  var MENU_ICONS = {
+    grill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17h16M5 17a7 7 0 0 1 14 0"/><path d="M12 10V7M9.5 4.5h5"/></svg>',
+    burger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 14c2 1.6 4-1.6 6 0s4-1.6 6 0 4-1.6 6 0"/><path d="M4 18h16a8 3 0 0 1-16 0z"/></svg>',
+    pasta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 13h18a9 7 0 0 1-18 0z"/><path d="M7 13c0-4 3-6 5-6s5 2 5 6M9.5 9.5c.8-2 4.2-2 5 0"/></svg>',
+    shawarma:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h10l-1.5 18h-7z"/><path d="M7.6 8h8.8M8.1 13h7.8"/></svg>',
+    breakfast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="3"/><path d="M12 2v3M5 5l2 2M19 5l-2 2"/></svg>'
+  };
+  var MEALS = [
+    {name:"وجبة فراخ مشوية عائلية", desc:"فرخة كاملة + أرز + سلطات + عيش", price:320, tile:"t1", icon:"grill"},
+    {name:"برجر لحم بلدي", desc:"شريحة لحم + جبنة + بطاطس", price:145, tile:"t3", icon:"burger"},
+    {name:"مكرونة وايت صوص بالفراخ", desc:"صوص كريمي وقطع فراخ مشوية", price:135, tile:"t2", icon:"pasta"},
+    {name:"شاورما فراخ سوري كبير", desc:"ثومية وبطاطس ومخلل", price:95, tile:"t4", icon:"shawarma"},
+    {name:"فطار شرقي لشخصين", desc:"فول وطعمية وبيض وجبنة وعيش بلدي", price:180, tile:"t5", icon:"breakfast"}
+  ];
+  var OFFER_CODE = "منيو-اليوم";
+  var restNameEl = document.getElementById("restName"),
+      restPhoneEl = document.getElementById("restPhone"),
+      restTitle = document.getElementById("restTitle"),
+      restAvatar = document.getElementById("restAvatar"),
+      restWelcome = document.getElementById("restWelcome"),
+      menuMsgPreview = document.getElementById("menuMsgPreview"),
+      menuWaBtn = document.getElementById("menuWaBtn"),
+      reorderBtn = document.getElementById("reorderBtn"),
+      shareTextEl = document.getElementById("shareText"),
+      shareWaBtn = document.getElementById("shareWaBtn");
+  var lastMeal = null, lastMenuMsg = "";
+
+  function restName(){ return restNameEl.value.trim() || "مطعمك هنا"; }
+  function shareText(){
+    return "شوف منيو «" + restName() + "» واطلب على واتساب في أقل من دقيقة. عرض اليوم شغال لحد آخر اليوم، واستخدم كود العرض: " + OFFER_CODE;
+  }
+  function refreshRest(){
+    var n = restName();
+    restTitle.textContent = n;
+    restAvatar.textContent = n.charAt(0) || "م";
+    restWelcome.textContent = "أهلًا بيك في «" + n + "» — دي أفضل 5 وجبات عندنا، اختار واضغط «اطلب» وهيوصلنا طلبك جاهز بكود عرض اليوم.";
+    shareTextEl.textContent = shareText();
+    shareWaBtn.href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+  }
+  restNameEl.addEventListener("input", refreshRest);
+
+  function orderMeal(meal, isReorder){
+    var target = normalizePhone(restPhoneEl.value);
+    var demo = !target;
+    if(demo) target = SERVICE;
+    lastMeal = meal;
+    lastMenuMsg =
+      (demo ? "[نموذج تجريبي من «منيو في دقيقة»]\n" : "") +
+      "أهلًا «" + restName() + "»، " + (isReorder ? "عايز أطلب نفس الوجبة مرة تانية:" : "عايز أطلب:") + "\n" +
+      "• " + meal.name + "\n" +
+      "• السعر المعلن: " + meal.price + " جنيه\n" +
+      "• كود العرض: " + OFFER_CODE + "\n" +
+      "الاسم: \nالعنوان: \nرقم الموبايل: ";
+    menuMsgPreview.innerHTML = '<span class="lbl">' + (isReorder ? "طلب مكرر — نفس الوجبة، جاهز بضغطة واحدة" : "رسالة طلب الوجبة — كده هتوصل للمطعم") + '</span>';
+    menuMsgPreview.appendChild(document.createTextNode(lastMenuMsg));
+    menuWaBtn.href = "https://wa.me/" + target + "?text=" + encodeURIComponent(lastMenuMsg);
+    menuWaBtn.removeAttribute("aria-disabled");
+    reorderBtn.disabled = false;
+    reorderBtn.textContent = "اطلب نفس الوجبة مرة تانية: " + meal.name;
+    showToast(isReorder ? "طلب «" + meal.name + "» اتجهز تاني ✓" : "طلب «" + meal.name + "» جاهز ✓");
+    menuMsgPreview.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  var mealsEl = document.getElementById("meals");
+  MEALS.forEach(function(m, i){
+    var card = document.createElement("article");
+    card.className = "meal";
+    card.innerHTML =
+      '<div class="tile ' + m.tile + '" aria-hidden="true">' + MENU_ICONS[m.icon] + '</div>' +
+      '<div class="info">' +
+        '<span class="best">من أفضل 5 — وجبة توضيحية</span>' +
+        '<h4>' + m.name + '</h4>' +
+        '<p class="desc">' + m.desc + '</p>' +
+        '<div class="price">' + m.price + ' <small>جنيه</small></div>' +
+      '</div>' +
+      '<button class="btn primary small" type="button">اطلب</button>';
+    card.querySelector("button").addEventListener("click", function(){ orderMeal(m, false); });
+    mealsEl.appendChild(card);
+  });
+  reorderBtn.addEventListener("click", function(){
+    if(lastMeal) orderMeal(lastMeal, true);
+  });
+  menuWaBtn.addEventListener("click", function(e){
+    if(!lastMenuMsg){ e.preventDefault(); showToast("اضغط «اطلب» على وجبة الأول"); }
+  });
+  document.getElementById("copyMenuMsgBtn").addEventListener("click", function(){
+    if(!lastMenuMsg){ showToast("اضغط «اطلب» على وجبة الأول"); return; }
+    copyText(lastMenuMsg, "رسالة طلب الوجبة اتنسخت ✓");
+  });
+  document.getElementById("copyCodeBtn").addEventListener("click", function(){
+    copyText(OFFER_CODE, "كود العرض اتنسخ ✓");
+  });
+  document.getElementById("copyShareBtn").addEventListener("click", function(){
+    copyText(shareText(), "نص المشاركة اتنسخ — الصقه في فيسبوك أو واتساب ✓");
+  });
+  document.getElementById("copyMenuScriptBtn").addEventListener("click", function(){
+    copyText("أنا مش جاي أعمل لحضرتك QR جديد؛ أنا جاي أخلي المنيو اللي عندك يجيب طلبات أكتر. أقدر أصمم لحضرتك نموذجًا مجانيًا لوجبة واحدة بصور المطعم وبإذنك، وتشوف الفرق بنفسك قبل أي التزام.", "جملة البيع اتنسخت ✓");
+  });
+  refreshRest();
+
+  /* daily offer countdown to local midnight */
+  var countdownEl = document.getElementById("offerCountdown");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tickCountdown(){
+    var now = new Date();
+    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+    var diff = Math.max(0, Math.floor((end - now) / 1000));
+    countdownEl.textContent = pad(Math.floor(diff / 3600)) + ":" + pad(Math.floor(diff % 3600 / 60)) + ":" + pad(diff % 60);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
 
   /* sales script copy */
   document.getElementById("copyScriptBtn").addEventListener("click", function(){
